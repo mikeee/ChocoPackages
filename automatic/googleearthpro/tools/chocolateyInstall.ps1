@@ -3,10 +3,10 @@
 $packageArgs = @{
     packageName   = $env:ChocolateyPackageName
     url           = 'https://dl.google.com/dl/earth/client/advanced/current/googleearthprowin-7.3.7.exe'
-    checksum      = '1e3991e9b90b68ffa0a9fe6cb80476933a1a6defa7ae0db19257de3bf4c24db7'
+    checksum      = '6f616738d0847697231abcb984c886a0a1e64482460a573a76d62f5a674d5110'
     checksumType  = 'sha256'
     url64         = 'https://dl.google.com/dl/earth/client/advanced/current/googleearthprowin-7.3.7-x64.exe'
-    checksum64    = '12955495fb4357c88d18b2665513a5adadda0724152147529ca853c80354422b'
+    checksum64    = '0897d627818311981934d72aeef6e1a21b7d267a40e1f3919f27c6de817fd5fd'
     checksumType64= 'sha256'
     fileType      = 'EXE'
     silentArgs    = 'OMAHA=1'
