@@ -2,8 +2,8 @@
 
 $packageArgs = @{
     packageName   = $env:ChocolateyPackageName
-    url           = 'https://downloads.sparkmailapp.com/Spark3/win/dist/3.33.1.141803/Spark.exe'
-    checksum 	  = 'e0a61a8d3e23291eb556e26adda9d838519cfabf23cf843d813e4a6617703175'
+    url           = 'https://downloads.sparkmailapp.com/Spark3/win/dist/3.33.2.141871/Spark.exe'
+    checksum 	  = '28b7dd24fa7f5ff45e78ab86c052870aa26f6fc5e484d044bcd5fc72b1128130'
     checksumType  = 'SHA256'
     fileType      = 'EXE'
     silentArgs    = '/S'
