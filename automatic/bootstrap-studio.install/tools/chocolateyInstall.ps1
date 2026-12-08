@@ -2,8 +2,8 @@
 
 $packageArgs = @{
     packageName    = $env:ChocolateyPackageName
-    url            = 'https://releases.bootstrapstudio.io/9.0.1/Bootstrap%20Studio%20-%20Setup.exe'
-    checksum       = 'd95c82a67201869bbf60020e65597392c648f9c2521cefaa26a4e0ce51a84b18'
+    url            = 'https://releases.bootstrapstudio.io/9.0.2/Bootstrap%20Studio%20-%20Setup.exe'
+    checksum       = '93d1f695be7edea69eecdf414467a173dc0a31ab3a09703a99e9a80bd9d679ad'
     checksumType   = 'SHA256'
     fileType       = 'EXE'
     silentArgs     = '/S'
