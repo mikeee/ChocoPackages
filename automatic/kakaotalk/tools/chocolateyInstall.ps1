@@ -2,8 +2,8 @@
 
 $packageArgs = @{
     packageName   = $env:ChocolateyPackageName
-    url           = 'https://lk.kakaocdn.net/talkpc/talk/win32/KakaoTalk_Setup.exe?version=26.10.0.5364'
-    checksum 	  = '2acbc6e0c676cb215b16e6e6ccd7630f333e65229cfc892c13528e919815027f'
+    url           = 'https://lk.kakaocdn.net/talkpc/talk/win32/KakaoTalk_Setup.exe?version=26.11.0.5380'
+    checksum 	  = '9547809faacac8aeefc19a16cbde347a70fc2eafed767ef817712accb45c1f2a'
     checksumType  = 'SHA256'
     fileType      = 'EXE'
     silentArgs    = '/S'
