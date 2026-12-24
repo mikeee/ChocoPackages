@@ -6,10 +6,10 @@ The installer has been downloaded from the official download link listed on <htt
 and can be verified like this:
 
 1. Download the following package:
-  URL: <https://downloads.sourceforge.net/project/crystaldiskmark/9.0.3/CrystalDiskMark9_0_3.zip>
+  URL: <https://downloads.sourceforge.net/project/crystaldiskmark/9.0.4/CrystalDiskMark9_0_4.zip>
 2. You can use one of the following methods to obtain the checksum
   - Use powershell function 'Get-Filehash'
   - Use chocolatey utility 'checksum.exe'
 
   checksum_type: sha256
-  file_checksum: 386f1d2f05a2f8c0a1a0b7d8deda63b8fd594ad9e90a2c4e75812348398dfa53
+  file_checksum: f6cc8d6672b20ea01272fa83ebc46e2c969b3264e4c526205df16e279861bd5d
