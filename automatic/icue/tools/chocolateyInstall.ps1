@@ -11,7 +11,7 @@ $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
   fileType      = 'EXE'
   url           = 'https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe'
-  checksum      = '3130E8CDC65AADFC6CD965D9E5F208C7D3A773D27A3EAD6962A63351966C2ADA'
+  checksum      = '7ECEFE7BADD2B80D33DCE7A82D8ABC4CAF2404793F17C472B6D06A7CEF8145B4'
   checksumType  = 'SHA256'
 
   softwareName  = 'icue*'

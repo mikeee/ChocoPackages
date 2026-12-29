@@ -2,8 +2,6 @@
 
 . $PSScriptRoot\..\..\scripts\all.ps1
 
-$releases    = 'https://zebra.my.site.com/ChineseCommunity/articles/en_US/Knowledge/000022299'
-
 function global:au_SearchReplace {
     @{
         ".\tools\chocolateyInstall.ps1" = @{
@@ -24,22 +22,7 @@ function global:au_AfterUpdate {
 }
 
 function global:au_GetLatest {
-    $page = Invoke-WebRequest -Uri $releases -UseBasicParsing
-    $regexVersion = 'zebradesigner(?<versionmajor>[\d])-(?<versionminor>[\d]+).exe'
-
-    $matched = $page.Content -match $regexVersion
-
-    $versionMajor =
-
-    If ($False -ne $matchedurl) {
-        $url = -join("https://www.zebra.com/content/dam/support-dam/en/application/unrestricted/0001/zebradesigner", $matches["versionmajor"], "-developers-", $matches["versionminor"], ".exe")
-        $version = -join($matches["versionmajor"], ".", $matches["versionminor"])
-    }
-
-    return @{
-        URL        = $url
-        Version    = $version
-    }
+    Get-ZebraDesignerRelease -Page 'zebra-designer-3-developer' -FilePrefix 'zebradesigner3-developers-'
 }
 
-Update-Package
+Update-Package -ChecksumFor none

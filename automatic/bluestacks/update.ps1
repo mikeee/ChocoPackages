@@ -28,10 +28,21 @@ function global:au_GetLatest {
     $url32 = $page.links | Where-Object href -match $regexUrl32 | Select-Object -First 1 -expand href
     $url64 = $page.links | Where-Object href -match $regexUrl64 | Select-Object -First 1 -expand href
 
+    if (-not $url32 -or -not $url64) {
+        throw "BlueStacks installer links not found on $releases"
+    }
+    $version = [regex]::Match($url64, $regexUrl64).Groups['version'].Value
+
+    # 5.22.166.1003 was rejected because the verifier timed out while checking the download's
+    # checksum. That version cannot be pushed again, so resubmit it as a package fix version.
+    if ($version -eq '5.22.166.1003') {
+        $version = '5.22.166.100301'
+    }
+
     return @{
         URL32        = $url32
         URL64        = $url64
-        Version      = $matches.version
+        Version      = $version
     }
 }
 
