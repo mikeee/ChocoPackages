@@ -1,10 +1,8 @@
 $ErrorActionPreference = 'Stop'
 
-. (Join-Path $PSScriptRoot 'Get-MsiAfterburnerDownloadUrl.ps1')
-
 $packageName = 'msiafterburner'
-$url = Get-MsiAfterburnerDownloadUrl
-$checksum = '4478E031D9954E5EB830CB0F3486AF2949C411DEE84EB134E31E363FB48FE439'
+$url = 'https://ftp.nluug.nl/pub/games/PC/guru3d/afterburner/%5BGuru3D%5D-MSIAfterburnerSetup466Build16757.zip'
+$checksum = '348E9690A638D84E30E32E9C7C2DD7AAD9FD82D71ECED1942C04C4C5620B0E1E'
 $checksumType = 'SHA256'
 $unpackDir = $(Split-Path -parent $MyInvocation.MyCommand.Definition)
 $unpackFile = Join-Path $unpackDir 'afterburner.zip'

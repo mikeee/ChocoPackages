@@ -2,7 +2,7 @@
 
 . $PSScriptRoot\..\..\scripts\all.ps1
 
-$releases    = 'https://www.corsair.com/uk/en/s/downloads'
+$releases    = 'https://www.corsair.com/us/en/explorer/gamer/accessories/icue-release-notes-5697/'
 $releaseUrl  = 'https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe'
 
 $checksumType = 'SHA256' 
@@ -25,22 +25,25 @@ function global:au_GetLatest {
     $tempFile = New-TemporaryFile
     Invoke-WebRequest -Uri $releaseUrl -OutFile $tempFile -UseBasicParsing
 
-    $checksum = Get-FileHash -Algorithm $checksumType -Path $tempFile -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Hash
+    $checksum = Get-FileHash -Algorithm $checksumType -Path $tempFile | Select-Object -ExpandProperty Hash
 
     $page = Invoke-WebRequest -Uri $releases -UseBasicParsing -UserAgent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.135 Safari/537.36 Edge/12.246"
-    $regexVersion = 'CORSAIR iCUE v(?<version>[\d\.]+) with iCUE Murals'
+    $regexVersion = 'Release Notes for iCUE v?(?<version>\d+(?:\.\d+)+)'
 
-    $matched = $page.Content -match $regexVersion
+    $ver = [regex]::Matches($page.Content, $regexVersion) |
+        ForEach-Object { [version]$_.Groups['version'].Value } |
+        Sort-Object -Descending |
+        Select-Object -First 1
 
-    If ($False -ne $matched) {
-        $ver = $matches.version
+    if (!$ver) {
+        throw "Could not find the iCUE version on $releases"
     }
 
     return @{
         URL          = $releaseUrl
 	    Checksum     = $checksum
         ChecksumType = $checksumType
-        Version      = $ver
+        Version      = $ver.ToString()
     }
 }
 

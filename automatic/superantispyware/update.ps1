@@ -2,7 +2,7 @@
 
 . $PSScriptRoot\..\..\scripts\all.ps1
 
-$releases    = 'https://www.superantispyware.com/downloadfile.html?productid=SUPERANTISPYWAREFREE'
+$releases    = 'https://www.superantispyware.com/get-versions.php?w=binary'
 
 $uninst      = 'https://www.superantispyware.com/downloads/SASUNINST.EXE'
 $uninst64    = 'https://www.superantispyware.com/downloads/SASUNINST64.EXE'
@@ -34,17 +34,12 @@ function global:au_AfterUpdate {
 }
 
 function global:au_GetLatest {
-    $page = Invoke-WebRequest -Uri $releases -UseBasicParsing
+    $version = "$(Invoke-RestMethod -Uri $releases)".Trim()
 
-    # The version is wrapped in a <span> on the page
-    $regexPage = 'Version:\s*(?:<[^>]+>\s*)*(?<version>[\d.]+)'
-
-    $matched = $page.Content -match $regexPage
-
-    If ($False -ne $matched) {
-        $version = $matches["version"]
+    if ($version -notmatch '^\d+(\.\d+)+$') {
+        throw "Unexpected SUPERAntiSpyware version '$version' from $releases"
     }
-   
+
     $url = "https://securedownloads.superantispyware.com/SUPERAntiSpyware.exe"
 
     return @{

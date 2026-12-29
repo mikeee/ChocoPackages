@@ -1,11 +1,12 @@
 #import-module au
 
 . $PSScriptRoot\..\..\scripts\all.ps1
-. (Join-Path $PSScriptRoot 'tools\Get-MsiAfterburnerDownloadUrl.ps1')
+. (Join-Path $PSScriptRoot 'Get-MsiAfterburnerDownloadUrl.ps1')
 
 function global:au_SearchReplace {
     @{
         ".\tools\chocolateyInstall.ps1" = @{
+            '(?i)(^\s*\$url\s*=\s*)(''.*'')'            = "`$1'$($Latest.URL)'"
             '(?i)(^\s*\$checksum\s*=\s*)(''.*'')'       = "`$1'$($Latest.Checksum)'"
             '(?i)(^\s*\$checksumType\s*=\s*)(''.*'')'   = "`$1'$($Latest.ChecksumType)'"
         }
@@ -30,7 +31,7 @@ function global:au_GetLatest {
         }
 
         $archive = [System.IO.Compression.ZipFile]::OpenRead($tempFile)
-        $installerPattern = '^MSIAfterburner(?:Setup|Installer)(?<major>\d)(?<minor>\d)(?<patch>\d+).*\.exe$'
+        $installerPattern = '^MSIAfterburner(?:Setup|Installer)(?<major>\d)(?<minor>\d)(?<patch>\d+)(?<beta>Beta\d*)?.*\.exe$'
         $installerEntries = @($archive.Entries | Where-Object { $_.Name -match $installerPattern })
 
         if ($installerEntries.Count -ne 1) {
@@ -43,6 +44,9 @@ function global:au_GetLatest {
             $versionMatch.Groups['minor'].Value, $versionMatch.Groups['patch'].Value
         $versionDate = $installerEntry.LastWriteTime.ToString('yyMMdd')
         $version = '{0}.{1}' -f $baseVersion, $versionDate
+        if ($versionMatch.Groups['beta'].Success) {
+            $version += '-' + $versionMatch.Groups['beta'].Value.ToLowerInvariant()
+        }
 
         return @{
             URL          = $url
