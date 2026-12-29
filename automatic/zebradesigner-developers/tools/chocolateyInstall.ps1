@@ -4,8 +4,8 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 $zipArgs = @{
     packageName   = $env:ChocolateyPackageName
-    url           = 'https://www.zebra.com/content/dam/support-dam/en/application/unrestricted/0001/zebradesigner3-developers-322649.exe'
-    checksum 	  = 'c0bfd7534fcfb283109fd78ce1a87ea06124baf28ce2819eb45d9abda107c285'
+    url           = 'https://www.zebra.com/content/dam/support-dam/en/application/unrestricted/0001/zebradesigner3-developers-33097.zip'
+    checksum 	  = '17a5da83d136c05e5a113bfe7a086806fb8307f48460d1984857e5430804cd5d'
     checksumType  = 'SHA256'
     unzipLocation = $toolsDir
 }
