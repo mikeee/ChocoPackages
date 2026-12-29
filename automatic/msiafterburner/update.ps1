@@ -18,13 +18,17 @@ function global:au_AfterUpdate {
 }
 
 function global:au_GetLatest {
-    $url = Get-MsiAfterburnerDownloadUrl
+    $release = Get-MsiAfterburnerDownloadUrl
+    $url = $release.URL
     $tempFile = New-TemporaryFile
     $archive = $null
 
     try {
         Invoke-WebRequest -Uri $url -OutFile $tempFile -UseBasicParsing
         $checksum = Get-FileHash -Algorithm SHA256 -Path $tempFile | Select-Object -ExpandProperty Hash
+        if ($checksum -ne $release.Checksum) {
+            throw "Downloaded archive checksum $checksum does not match winget's $($release.Checksum)"
+        }
 
         if ($PSVersionTable.PSVersion.Major -lt 6) {
             Add-Type -AssemblyName System.IO.Compression.FileSystem

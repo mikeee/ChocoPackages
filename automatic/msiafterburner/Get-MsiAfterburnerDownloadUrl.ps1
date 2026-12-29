@@ -1,39 +1,36 @@
 function Get-MsiAfterburnerDownloadUrl {
-    $pageUrl = 'https://www.guru3d.com/download/msi-afterburner-beta-download/'
-    $userAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/127.0.0.0 Safari/537.36'
+    # Guru3D's download page sits behind an interactive Cloudflare challenge, so resolve the
+    # latest stable release from the published winget manifests instead.
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor
+        [Net.SecurityProtocolType]::Tls12
 
-    $page = Invoke-WebRequest -Uri $pageUrl -UserAgent $userAgent -UseBasicParsing
-    $formMatch = [regex]::Match($page.Content, '<button[^>]*name="aform"[^>]*value="([^"]+)"')
-    if (-not $formMatch.Success) {
-        throw 'Guru3D download form not found'
+    $manifestPath = 'manifests/g/Guru3D/Afterburner'
+    $headers = @{ 'User-Agent' = 'chocolatey-au' }
+    if ($Env:github_api_key) {
+        # Unauthenticated API calls are rate limited per IP, which shared CI runners exhaust quickly.
+        $headers['Authorization'] = "Bearer $Env:github_api_key"
     }
 
-    $post = Invoke-WebRequest -Uri $pageUrl -Method Post -Body @{ aform = $formMatch.Groups[1].Value } `
-        -UserAgent $userAgent -Headers @{ Referer = $pageUrl } -UseBasicParsing
-    $downloadLink = [regex]::Match($post.Content, 'https://www\.guru3d\.com/getdownload/[0-9a-f]+').Value
-    if (-not $downloadLink) {
-        throw 'Guru3D download link not found'
+    $entries = Invoke-RestMethod -Uri "https://api.github.com/repos/microsoft/winget-pkgs/contents/$manifestPath" `
+        -Headers $headers -UseBasicParsing
+    $latest = $entries |
+        Where-Object { $_.type -eq 'dir' -and $_.name -match '^\d+(\.\d+)+$' } |
+        Sort-Object { [version]$_.name } |
+        Select-Object -Last 1 -ExpandProperty name
+    if (-not $latest) {
+        throw 'No stable MSI Afterburner version found in winget-pkgs'
     }
 
-    # The getdownload endpoint answers with a 302 to the file; read the Location header without following it.
-    $request = [System.Net.HttpWebRequest]::Create($downloadLink)
-    $request.AllowAutoRedirect = $false
-    $request.UserAgent = $userAgent
-    $request.Referer = $pageUrl
-    try {
-        $response = $request.GetResponse()
-    } catch [System.Net.WebException] {
-        $response = $_.Exception.Response
+    $manifestUrl = "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/$manifestPath/$latest/Guru3D.Afterburner.installer.yaml"
+    $manifest = [string](Invoke-RestMethod -Uri $manifestUrl -UseBasicParsing)
+    $urlMatch = [regex]::Match($manifest, '(?m)^[\s-]*InstallerUrl:\s*[''"]?(https://[^\s''"]+\.zip)')
+    $hashMatch = [regex]::Match($manifest, '(?m)^[\s-]*InstallerSha256:\s*[''"]?([0-9A-Fa-f]{64})')
+    if (-not $urlMatch.Success -or -not $hashMatch.Success) {
+        throw "Installer URL or checksum not found in the winget manifest for $latest"
     }
 
-    try {
-        $location = $response.Headers['Location']
-    } finally {
-        $response.Close()
+    return @{
+        URL      = $urlMatch.Groups[1].Value.Replace('[', '%5B').Replace(']', '%5D')
+        Checksum = $hashMatch.Groups[1].Value.ToUpperInvariant()
     }
-    if (-not $location) {
-        throw 'Guru3D getdownload did not return a file location'
-    }
-
-    return $location.Replace('[', '%5B').Replace(']', '%5D')
 }
