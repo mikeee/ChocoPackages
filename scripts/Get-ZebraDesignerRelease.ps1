@@ -14,8 +14,27 @@ function Get-ZebraDesignerRelease {
 
     # The download page fills its file list from this endpoint.
     $pagePath = "/content/zebra1/us/en/support-downloads/software/printer-software/$Page"
-    $response = Invoke-WebRequest -UseBasicParsing `
-        -Uri "https://www.zebra.com/content/servlet/supportdownload/downloadsearch?pagePath=$pagePath"
+    $request = @{
+        Uri             = "https://www.zebra.com/content/servlet/supportdownload/downloadsearch?pagePath=$pagePath"
+        Headers         = @{ Accept = 'application/json' }
+        UseBasicParsing = $true
+    }
+
+    # Zebra's site intermittently refuses requests from CI runners with a 406.
+    $attempts = 3
+    for ($attempt = 1; $attempt -le $attempts; $attempt++) {
+        try {
+            $response = Invoke-WebRequest @request
+            break
+        } catch {
+            if ([int]$_.Exception.Response.StatusCode -ne 406) { throw }
+            if ($attempt -eq $attempts) {
+                # update_all.ps1 lists this message in IgnoreOn.
+                throw "Zebra refused the request (406) $attempts times"
+            }
+            Start-Sleep -Seconds 20
+        }
+    }
 
     # File names hold the version without dots: 330104 is 3.3.0.104 and 33097 is 3.3.0.97.
     $pattern = '"(?<path>/content/dam/[^"?]*/' + [regex]::Escape($FilePrefix) +

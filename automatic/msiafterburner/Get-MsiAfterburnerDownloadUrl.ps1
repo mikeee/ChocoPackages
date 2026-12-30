@@ -25,12 +25,14 @@ function Get-MsiAfterburnerDownloadUrl {
     $manifest = [string](Invoke-RestMethod -Uri $manifestUrl -UseBasicParsing)
     $urlMatch = [regex]::Match($manifest, '(?m)^[\s-]*InstallerUrl:\s*[''"]?(https://[^\s''"]+\.zip)')
     $hashMatch = [regex]::Match($manifest, '(?m)^[\s-]*InstallerSha256:\s*[''"]?([0-9A-Fa-f]{64})')
-    if (-not $urlMatch.Success -or -not $hashMatch.Success) {
-        throw "Installer URL or checksum not found in the winget manifest for $latest"
+    $dateMatch = [regex]::Match($manifest, '(?m)^[\s-]*ReleaseDate:\s*[''"]?\d{2}(\d{2})-(\d{2})-(\d{2})')
+    if (-not $urlMatch.Success -or -not $hashMatch.Success -or -not $dateMatch.Success) {
+        throw "Installer URL, checksum or release date not found in the winget manifest for $latest"
     }
 
     return @{
         URL      = $urlMatch.Groups[1].Value.Replace('[', '%5B').Replace(']', '%5D')
         Checksum = $hashMatch.Groups[1].Value.ToUpperInvariant()
+        Version  = '{0}.{1}{2}{3}' -f $latest, $dateMatch.Groups[1].Value, $dateMatch.Groups[2].Value, $dateMatch.Groups[3].Value
     }
 }

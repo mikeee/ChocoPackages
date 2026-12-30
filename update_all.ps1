@@ -24,6 +24,7 @@ $Options = [ordered]@{
       'already exists on a Simple OData Server'             # https://github.com/chocolatey/chocolatey.org/issues/613
       'Conflict'
       'OutOfMemoryException'
+      'Zebra refused the request (406)'                     # Get-ZebraDesignerRelease.ps1, clears on a later run
     )
     RepeatOn      = @(                                      #Error message parts on which to repeat package updater
       'Could not create SSL/TLS secure channel'             # https://github.com/chocolatey/chocolatey-coreteampackages/issues/718
