@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
 	<metadata>
 		<id>zls</id>
-		<version>0.0.0</version>
+		<version>0.17.1</version>
 		<packageSourceUrl>https://github.com/mikeee/ChocoPackages/tree/master/automatic/zls</packageSourceUrl>
 		<owners>mikeee</owners>
 		<title>ZLS (Zig Language Server)</title>
