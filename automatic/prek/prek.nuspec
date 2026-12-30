@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+	<metadata>
+		<id>prek</id>
+		<version>0.6.2</version>
+		<packageSourceUrl>https://github.com/mikeee/ChocoPackages/tree/master/automatic/prek</packageSourceUrl>
+		<owners>mikeee</owners>
+		<title>prek</title>
+		<authors>j178</authors>
+		<projectUrl>https://prek.j178.dev/</projectUrl>
+		<iconUrl>https://cdn.jsdelivr.net/gh/mikeee/ChocoPackages/icons/prek.png</iconUrl>
+		<licenseUrl>https://github.com/j178/prek/blob/main/LICENSE</licenseUrl>
+		<requireLicenseAcceptance>false</requireLicenseAcceptance>
+		<projectSourceUrl>https://github.com/j178/prek</projectSourceUrl>
+		<docsUrl>https://prek.j178.dev/</docsUrl>
+		<bugTrackerUrl>https://github.com/j178/prek/issues</bugTrackerUrl>
+		<tags>prek git git-hooks pre-commit hooks lint cli foss</tags>
+		<summary>A fast Git hook manager written in Rust, designed as a drop-in alternative to pre-commit.</summary>
+		<description>prek is a fast Git hook manager written in Rust, designed as a drop-in alternative to [pre-commit](https://pre-commit.com/).
+
+It runs hooks on your code before you commit changes, on demand, or in CI. Hooks can format files, catch lint errors, detect secrets, or run any other command your project defines. prek also installs and manages the tools and dependencies they need.
+
+## Features
+
+- A single binary with no runtime dependencies.
+- Compatible with existing pre-commit configurations and hooks.
+
+## Getting Started
+
+In a repository that already has a `.pre-commit-config.yaml`:
+
+``` bash
+prek install
+prek run --all-files
+```
+
+See the [documentation](https://prek.j178.dev/) for configuration and further usage.
+
+**NOTE**: This package is automatically updated. If it is out of date and there is no newer package submitted, please use the `Contact Maintainers` functionality to alert me.
+</description>
+		<releaseNotes>https://github.com/j178/prek/releases</releaseNotes>
+	</metadata>
+	<files>
+		<file src="tools\**" target="tools" />
+	</files>
+</package>
