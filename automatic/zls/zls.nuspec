@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+	<metadata>
+		<id>zls</id>
+		<version>0.17.1</version>
+		<packageSourceUrl>https://github.com/mikeee/ChocoPackages/tree/master/automatic/zls</packageSourceUrl>
+		<owners>mikeee</owners>
+		<title>ZLS (Zig Language Server)</title>
+		<authors>zigtools</authors>
+		<projectUrl>https://zigtools.org/zls/</projectUrl>
+		<iconUrl>https://cdn.jsdelivr.net/gh/mikeee/ChocoPackages/icons/zls.png</iconUrl>
+		<licenseUrl>https://github.com/zigtools/zls/blob/master/LICENSE</licenseUrl>
+		<requireLicenseAcceptance>false</requireLicenseAcceptance>
+		<projectSourceUrl>https://github.com/zigtools/zls</projectSourceUrl>
+		<docsUrl>https://zigtools.org/zls/install/</docsUrl>
+		<bugTrackerUrl>https://github.com/zigtools/zls/issues</bugTrackerUrl>
+		<tags>zls zig ziglang language-server lsp ide foss</tags>
+		<summary>A language server for Zig, with features like autocomplete and goto definition.</summary>
+		<description>ZLS is a non-official implementation of the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) for [Zig](https://ziglang.org/). It provides developers with IDE features in their editor.
+
+## Features
+
+- Completions, hover and diagnostics
+- Go to definition/declaration, find references and rename symbol
+- Workspace and document symbols
+- Formatting based on `zig fmt`
+- Semantic token highlighting and inlay hints
+- Code actions
+
+## Getting Started
+
+ZLS needs Zig, which this package does not install. The Zig and ZLS versions should be kept in sync: use a tagged release of Zig with the same minor version as ZLS, for example Zig 0.17.x with ZLS 0.17.x. Zig is available as the [zig](https://chocolatey.org/packages/zig) package.
+
+See the [installation guide](https://zigtools.org/zls/install/) for editor setup and version compatibility.
+
+**NOTE**: This package is automatically updated. If it is out of date and there is no newer package submitted, please use the `Contact Maintainers` functionality to alert me.
+</description>
+		<releaseNotes>https://github.com/zigtools/zls/releases</releaseNotes>
+	</metadata>
+	<files>
+		<file src="tools\**" target="tools" />
+	</files>
+</package>
