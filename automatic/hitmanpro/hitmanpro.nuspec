@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+    <metadata>
+        <id>hitmanpro</id>
+        <version>3.8.14.304</version>
+        <packageSourceUrl>https://github.com/mikeee/ChocoPackages/tree/master/automatic/hitmanpro</packageSourceUrl>
+        <owners>mikeee</owners>
+        <title>HitmanPro</title>
+        <authors>Sophos</authors>
+        <projectUrl>https://www.sophos.com/en-us/products/hitmanpro</projectUrl>
+        <iconUrl>https://cdn.jsdelivr.net/gh/mikeee/ChocoPackages/icons/hitmanpro.svg</iconUrl>
+        <licenseUrl>https://www.sophos.com/en-us/legal/sophos-end-user-terms-of-use</licenseUrl>
+        <requireLicenseAcceptance>false</requireLicenseAcceptance>
+        <tags>hitmanpro sophos surfright malware virus rootkit spyware scanner trial</tags>
+        <summary>Second-opinion malware scanner that runs alongside your existing antivirus.</summary>
+        <description>HitmanPro is a second-opinion malware scanner from Sophos. It finds and removes viruses, trojans, worms, keyloggers, rootkits, trackers and spyware, and runs alongside your existing antivirus.
+
+This package adds HitmanPro to the Start menu without installing it as a service. Removing malware needs a licence or the free trial.</description>
+        <releaseNotes>https://www.sophos.com/en-us/products/hitmanpro/whats-new/hitmanpro</releaseNotes>
+    </metadata>
+    <files>
+        <file src="tools\**" target="tools" />
+    </files>
+</package>
