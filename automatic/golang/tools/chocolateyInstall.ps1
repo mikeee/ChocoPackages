@@ -3,11 +3,11 @@ $packageArgs = @{
 	packageName   = $env:ChocolateyPackageName
 	unzipLocation = $root
 	fileType      = 'msi'
-	url           = 'https://golang.org/dl/go1.27.5.windows-386.msi'
-	checksum      = 'dda2cb6cf4ff42c9e6a342731a67871e0056619439c450577cb3f9c14fc5a0ec'
+	url           = 'https://golang.org/dl/go1.26.12.windows-386.msi'
+	checksum      = 'd1da1e5e580d672564ef23e167568b15697322ff5485904de0248289157c7ee7'
 	checksumType  = 'SHA256'
-	url64         = 'https://golang.org/dl/go1.27.5.windows-amd64.msi'
-	checksum64    = 'aa4ca18ae9a33bf7b2ef598cd761df627b8b20f1eca38b9e45ea57e65fd3d164'
+	url64         = 'https://golang.org/dl/go1.26.12.windows-amd64.msi'
+	checksum64    = '032073f27c781473b80f07b37301959e7d92545ae784437f555329383072dcc7'
 	checksumType64= 'SHA256'
 
 	silentArgs    = '/qn /norestart'
