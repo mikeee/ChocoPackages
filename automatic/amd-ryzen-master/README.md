@@ -10,4 +10,16 @@ AMD Ryzen Master is a tool for enthusiast users who:
 
 ‒ Accept the risk that some control settings may result in lower performance or system instability
 
+## Which version do I need?
+
+Each version of Ryzen Master only supports some CPUs. AMD currently lists:
+
+| CPU | Version |
+|---|---|
+
+The latest version is installed by default. For an older CPU, install the version listed for it and pin it, so that `choco upgrade all` doesn't replace it:
+
+    choco install amd-ryzen-master --version VERSION --allow-downgrade
+    choco pin add --name amd-ryzen-master
+
 **NOTE**: This package is automatically updated. If it is out of date and there is no newer package submitted, please use the `Contact Maintainers` functionality to alert them.

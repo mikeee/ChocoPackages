@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+    <metadata>
+        <id>hdtune</id>
+        <version>2.55.0.1</version>
+        <packageSourceUrl>https://github.com/mikeee/ChocoPackages/tree/master/automatic/hdtune</packageSourceUrl>
+        <owners>mikeee</owners>
+        <title>HD Tune</title>
+        <authors>EFD Software</authors>
+        <projectUrl>https://www.hdtune.com/</projectUrl>
+        <iconUrl>https://cdn.jsdelivr.net/gh/mikeee/ChocoPackages/icons/hdtune.png</iconUrl>
+        <licenseUrl>https://www.hdtune.com/download.html</licenseUrl>
+        <requireLicenseAcceptance>false</requireLicenseAcceptance>
+        <tags>hdtune benchmark hard-disk smart diagnostic temperature-monitor error-scan</tags>
+        <summary>Hard disk utility for benchmarking, SMART health checks and error scanning.</summary>
+        <description>HD Tune is a hard disk utility with these functions:
+
+- Benchmark: measures the drive's performance
+- Info: shows detailed information about the drive
+- Health: checks the health status using SMART
+- Error Scan: scans the surface for errors
+- Temperature display
+
+It may also work with other storage devices such as memory cards and USB sticks.
+
+This package installs the free version, which is licensed for personal use only.
+
+**NOTE**: This package is automatically updated. If it is out of date and there is no newer package submitted, please use the `Contact Maintainers` functionality to alert me.</description>
+    </metadata>
+    <files>
+        <file src="tools\**" target="tools" />
+    </files>
+</package>
