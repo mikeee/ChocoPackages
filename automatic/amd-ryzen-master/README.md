@@ -16,6 +16,9 @@ Each version of Ryzen Master only supports some CPUs. AMD currently lists:
 
 | CPU | Version |
 |---|---|
+| Ryzen 5000 Series processors and later | 3.1.2.5621 |
+| Ryzen 3000 Series to 4000 Series processors | 2.14.3.5040 |
+| Ryzen 2000 Series processors and earlier | 2.13.1.3097 |
 
 The latest version is installed by default. For an older CPU, install the version listed for it and pin it, so that `choco upgrade all` doesn't replace it:
 
