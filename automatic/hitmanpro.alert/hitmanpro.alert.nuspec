@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
     <metadata>
         <id>hitmanpro.alert</id>
-        <version>0.0.0</version>
+        <version>3.22.1.2081</version>
         <packageSourceUrl>https://github.com/mikeee/ChocoPackages/tree/master/automatic/hitmanpro.alert</packageSourceUrl>
         <owners>mikeee</owners>
         <title>HitmanPro.Alert</title>
@@ -15,7 +15,10 @@
         <summary>Real-time protection against ransomware, exploits and other attacks.</summary>
         <description>HitmanPro.Alert from Sophos stops ransomware, exploits and other attacks in real time, and includes the HitmanPro malware scanner. It runs alongside your existing antivirus.
 
-It starts as a trial and needs a licence after that.</description>
+It starts as a trial and needs a licence after that.
+
+**NOTE**: This package is automatically updated. If it is out of date and there is no newer package submitted, please use the `Contact Maintainers` functionality to alert me.
+</description>
         <releaseNotes>https://www.sophos.com/en-us/products/hitmanpro/whats-new/hitmanpro-alert</releaseNotes>
     </metadata>
     <files>

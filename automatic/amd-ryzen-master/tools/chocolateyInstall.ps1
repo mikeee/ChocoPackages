@@ -2,8 +2,8 @@
 
 $packageArgs = @{
     packageName    = $env:ChocolateyPackageName
-    url            = 'https://download.amd.com/Desktop/amd-ryzen-master-2-14-1-3286.exe'
-    checksum       = ''
+    url            = 'https://drivers.amd.com/drivers/amd_ryzen_master_3.1.2.5621.exe'
+    checksum       = 'D77E40677C81E4492A60D05B945B4C87BBCA4D268FC7D89A8C040C2B139FED4A'
     checksumType   = 'SHA256'
     fileType       = 'EXE'
     silentArgs     = '/S /v/qn'

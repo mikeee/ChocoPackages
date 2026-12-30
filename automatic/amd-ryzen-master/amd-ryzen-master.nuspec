@@ -21,7 +21,7 @@ This is a nuspec. It mostly adheres to https://docs.nuget.org/create/Nuspec-Refe
 		<!-- version should MATCH as closely as possible with the underlying software -->
 		<!-- Is the version a prerelease of a version? https://docs.nuget.org/create/versioning#creating-prerelease-packages -->
 		<!-- Note that unstable versions like 0.0.1 can be considered a released version, but it's possible that one can release a 0.0.1-beta before you release a 0.0.1 version. If the version number is final, that is considered a released version and not a prerelease. -->
-		<version>2.14.1.3286</version>
+		<version>3.1.2.5621</version>
 		<packageSourceUrl>https://github.com/mikeee/ChocoPackages/tree/master/automatic/amd-ryzen-master</packageSourceUrl>
 		<!-- owners is a poor name for maintainers of the package. It sticks around by this name for compatibility reasons. It basically means you. -->
 		<owners>mikeee</owners>
@@ -52,6 +52,21 @@ This is a nuspec. It mostly adheres to https://docs.nuget.org/create/Nuspec-Refe
 ‒ Attempt to further optimize general performance or performance of a specific application or set of tasks
 
 ‒ Accept the risk that some control settings may result in lower performance or system instability
+
+## Which version do I need?
+
+Each version of Ryzen Master only supports some CPUs. AMD currently lists:
+
+| CPU | Version |
+|---|---|
+| Ryzen 5000 Series processors and later | 3.1.2.5621 |
+| Ryzen 3000 Series to 4000 Series processors | 2.14.3.5040 |
+| Ryzen 2000 Series processors and earlier | 2.13.1.3097 |
+
+The latest version is installed by default. For an older CPU, install the version listed for it and pin it, so that `choco upgrade all` doesn't replace it:
+
+    choco install amd-ryzen-master --version VERSION --allow-downgrade
+    choco pin add --name amd-ryzen-master
 
 **NOTE**: This package is automatically updated. If it is out of date and there is no newer package submitted, please use the `Contact Maintainers` functionality to alert them.
 </description>
