@@ -1,25 +1,28 @@
 #import-module au
 
+. $PSScriptRoot\..\..\scripts\all.ps1
+
 function global:au_SearchReplace {
     @{
         "go.nuspec" = @{
-            "(\<dependency .+?`"golang`" version=)`"([^`"]+)`"" = "`$1`"$($Latest.Version)`""
+            "(\<dependency .+?`"golang`" version=)`"([^`"]+)`"" = "`$1`"[$($Latest.Version)]`""
         }
     }
 }
 
-function global:au_BeforeUpdate { }
-
 function global:au_GetLatest {
-    $packageName = "golang"
-    $page = Invoke-WebRequest -Uri "https://chocolatey.org/packages/$packageName/" -UseBasicParsing
-    $regexUrl = 'packages\/'+$packageName+'\/(?<version>[\d.]+)\/ContactAdmins'
+    $releases = @(Get-GoRelease | Select-Object Version)
+    $published = @(Get-GalleryVersion 'go')
 
-    $page.links | Where-Object href -match $regexUrl | Select-Object -First 1 -expand href
-
-    return @{
-        Version      = $matches.version
+    $missing = @($releases | Where-Object { $_.Version -notin $published } |
+        Where-Object { Test-GalleryApproved 'golang' $_.Version })
+    if (!$missing) {
+        $newest = $releases.Version | Where-Object { $_ -in $published } | Select-Object -First 1
+        return @{ Version = $newest; NuspecVersion = $newest }
     }
+
+    ConvertTo-GoStream $missing
 }
 
-update -ChecksumFor none
+# Rejected versions keep their gallery page, which would stop AU from resubmitting them.
+update -ChecksumFor none -NoCheckChocoVersion
