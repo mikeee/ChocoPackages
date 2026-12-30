@@ -44,8 +44,15 @@ function global:au_GetLatest {
         }
     if (!$all) { throw "No ZLS releases found at $releases" }
 
-    # Throws while the package has no gallery page, so versions in moderation are never resubmitted blindly
-    $published = @(Get-GalleryVersion 'zls')
+    try {
+        $published = @(Get-GalleryVersion 'zls')
+    } catch {
+        if ([int]$_.Exception.Response.StatusCode -ne 404) { throw }
+        # Not on the gallery yet: submit only the newest version, once, as the nuspec version is then committed
+        $first = @{}
+        @($all)[0].psobject.Properties | ForEach-Object { $first[$_.Name] = $_.Value }
+        return $first
+    }
 
     $missing = @($all | Where-Object { $_.Version -notin $published })
     if (!$missing) { return @{ Version = @($all)[0].Version } }
