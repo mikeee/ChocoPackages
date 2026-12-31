@@ -1,5 +1,5 @@
 ﻿$installDir = Split-Path $MyInvocation.MyCommand.Definition
-$packageVersion = '1.12.8.1691'
+$packageVersion = '1.12.8.1698'
 
 $uninstallArgs = @{
   packageName    = $env:ChocolateyPackageName

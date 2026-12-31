@@ -2,8 +2,8 @@
 
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
-  url            = 'https://download.clojure.org/install/clojure-tools-1.12.8.1691.zip'
-  checksum       = '087ddda076ef59f39d41658eacc50507108515ae7fbd33f6768805cb42176822'
+  url            = 'https://download.clojure.org/install/clojure-tools-1.12.8.1698.zip'
+  checksum       = '5d6d8cff37c64254fb45369bb48ff031d559cbcaefdb882e0d23cf51a3fb7c13'
   checksumType   = 'SHA256'
   unzipLocation  = $installDir
 }
