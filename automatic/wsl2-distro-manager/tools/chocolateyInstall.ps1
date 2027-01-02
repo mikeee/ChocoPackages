@@ -6,8 +6,8 @@ $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $packageArgs = @{
     packageName      = $env:ChocolateyPackageName
     unzipLocation    = $toolsDir
-    url64            = 'https://github.com/bostrot/wslmanager/releases/download/v2.8.3/wsl2-distro-manager-v2.8.3.zip'
-    checksum64       = 'f004f673c0beb949d9a22a34d1ff8dcb7f2b1bbd8e289464f8e278983772ba3c'
+    url64            = 'https://github.com/bostrot/wslmanager/releases/download/v2.9.0/wsl2-distro-manager-v2.9.0.zip'
+    checksum64       = 'ae8dd5f3e6f7c0f129168b0d5204db5a5ebfc9451dda3a4ebede5bd10ae4d673'
     checksumType64   = 'SHA256'
 }
 
